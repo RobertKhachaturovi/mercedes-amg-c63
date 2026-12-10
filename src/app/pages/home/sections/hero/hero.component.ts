@@ -8,8 +8,13 @@ import { Component, output } from '@angular/core';
 })
 export class HeroComponent {
   readonly scrollToGallery = output<void>();
+  readonly scrollToVideo = output<void>();
 
   onExploreGallery(): void {
     this.scrollToGallery.emit();
+  }
+
+  onWatchVideo(): void {
+    this.scrollToVideo.emit();
   }
 }

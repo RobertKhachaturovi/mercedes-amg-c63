@@ -1,0 +1,193 @@
+.c63-video-section {
+  position: relative;
+  padding: 100px 0 120px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+}
+
+.c63-video-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+}
+
+.c63-video-background {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 35%, rgba(102, 126, 234, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 88% 65%, rgba(118, 75, 162, 0.08) 0%, transparent 50%);
+}
+
+.c63-video-header {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.c63-video-badge {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  padding: 0.45rem 1.25rem;
+  border-radius: 999px;
+  border: 2px solid rgba(102, 126, 234, 0.35);
+  background: var(--light-surface);
+  color: var(--primary-color);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-light);
+}
+
+.c63-video-section .section-title {
+  margin-bottom: 1rem;
+  font-size: clamp(2rem, 4.5vw, 2.5rem);
+  font-weight: 800;
+  color: #1e293b;
+  background: var(--gradient-1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.c63-video-section .section-title::after {
+  content: '';
+  display: block;
+  width: 80px;
+  height: 4px;
+  margin: 15px auto 0;
+  border-radius: 2px;
+  background: var(--gradient-1);
+}
+
+.c63-video-section .section-subtitle {
+  max-width: 640px;
+  margin: 1.25rem auto 0;
+  color: var(--text-secondary);
+  font-size: 1.2rem;
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+.video-frame-shell {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px;
+  border-radius: 16px;
+  border: 2px solid transparent;
+  background: var(--light-surface);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.video-frame-shell:hover {
+  transform: translateY(-4px);
+  border-color: rgba(102, 126, 234, 0.35);
+  box-shadow: var(--shadow-medium);
+}
+
+.video-frame-glow {
+  position: absolute;
+  inset: -30%;
+  background: radial-gradient(circle, rgba(102, 126, 234, 0.15) 0%, transparent 70%);
+  opacity: 0.6;
+  animation: video-shell-glow 15s linear infinite;
+  pointer-events: none;
+}
+
+.video-frame-card {
+  position: relative;
+  z-index: 1;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0f172a;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.video-frame-inner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+.video-frame-inner iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-frame-label {
+  padding: 0.85rem 1.25rem;
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--primary-color);
+  background: linear-gradient(90deg, rgba(102, 126, 234, 0.08), rgba(118, 75, 162, 0.08));
+  border-top: 1px solid rgba(102, 126, 234, 0.15);
+}
+
+.video-frame-corner {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--primary-color);
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.video-frame-corner-tl {
+  top: 8px;
+  left: 8px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.video-frame-corner-br {
+  right: 8px;
+  bottom: 8px;
+  border-top: none;
+  border-left: none;
+}
+
+@keyframes video-shell-glow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .c63-video-section {
+    padding: 80px 0 90px;
+  }
+
+  .video-frame-shell {
+    padding: 14px;
+    border-radius: 14px;
+  }
+
+  .c63-video-section .section-subtitle {
+    font-size: 1.05rem;
+  }
+}
