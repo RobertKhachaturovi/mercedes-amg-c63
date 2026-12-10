@@ -1,0 +1,163 @@
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 3.5rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.3rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .btn {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .cube {
+        width: 250px;
+        height: 250px;
+    }
+
+    .face {
+        width: 250px;
+        height: 250px;
+    }
+
+    .front,
+    .back,
+    .right,
+    .left,
+    .top,
+    .bottom {
+        transform: translateZ(125px);
+    }
+
+    .back {
+        transform: rotateY(180deg) translateZ(125px);
+    }
+
+    .right {
+        transform: rotateY(90deg) translateZ(125px);
+    }
+
+    .left {
+        transform: rotateY(-90deg) translateZ(125px);
+    }
+
+    .top {
+        transform: rotateX(90deg) translateZ(125px);
+    }
+
+    .bottom {
+        transform: rotateX(-90deg) translateZ(125px);
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .animated-title {
+        font-size: 2.5rem;
+    }
+
+    .title-accent {
+        font-size: 2rem;
+    }
+
+    .about-description {
+        font-size: 1.1rem;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .image-wrapper {
+        height: 350px;
+    }
+
+    .floating-badge {
+        display: none;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-content {
+        grid-template-columns: 1fr;
+    }
+
+    .experience-content {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title {
+        font-size: 2.5rem;
+    }
+
+    .spec-row {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+
+    .spec-value {
+        text-align: left;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .cube {
+        width: 200px;
+        height: 200px;
+    }
+
+    .face {
+        width: 200px;
+        height: 200px;
+    }
+
+    .front,
+    .back,
+    .right,
+    .left,
+    .top,
+    .bottom {
+        transform: translateZ(100px);
+    }
+
+    .back {
+        transform: rotateY(180deg) translateZ(100px);
+    }
+
+    .right {
+        transform: rotateY(90deg) translateZ(100px);
+    }
+
+    .left {
+        transform: rotateY(-90deg) translateZ(100px);
+    }
+
+    .top {
+        transform: rotateX(90deg) translateZ(100px);
+    }
+
+    .bottom {
+        transform: rotateX(-90deg) translateZ(100px);
+    }
+}

@@ -1,0 +1,27 @@
+<header class="header" [class.scrolled]="isScrolled()">
+  <div class="container">
+    <div class="logo">
+      <span class="logo-text">C63 AMG</span>
+      <div class="logo-glow"></div>
+    </div>
+    <nav class="nav" [class.active]="menuOpen()">
+      <a href="#home" (click)="closeMenu()">Home</a>
+      <a href="#about" (click)="closeMenu()">About</a>
+      <a href="#gallery" (click)="closeMenu()">Gallery</a>
+      <a href="#specs" (click)="closeMenu()">Specs</a>
+      <a href="#experience" (click)="closeMenu()">Experience</a>
+    </nav>
+    <button
+      type="button"
+      class="burger-menu"
+      (click)="toggleMenu()"
+      [class.active]="menuOpen()"
+      [attr.aria-expanded]="menuOpen()"
+      aria-label="Toggle navigation menu"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>

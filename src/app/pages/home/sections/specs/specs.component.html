@@ -1,0 +1,48 @@
+<section id="specs" class="specs-section">
+  <div class="container">
+    <h2 class="section-title">Technical Specifications</h2>
+    <div class="specs-interactive">
+      <div class="specs-car-image">
+        <img [src]="specsCarImageUrl" alt="Mercedes C63 AMG" class="car-spec-image" />
+        <div
+          class="spec-point"
+          *ngFor="let spec of specifications(); let i = index"
+          [style.left.%]="getSpecPointPosition(i).x"
+          [style.top.%]="getSpecPointPosition(i).y"
+          [class.active]="activeSpecIndex() === i"
+          (mouseenter)="openSpec(i)"
+          (mouseleave)="closeSpec()"
+          (click)="selectSpec(i, $event)"
+          (keydown.enter)="selectSpec(i, $event)"
+          (keydown.space)="selectSpec(i, $event)"
+          tabindex="0"
+          role="button"
+          [attr.aria-pressed]="activeSpecIndex() === i"
+          [attr.aria-label]="spec.label"
+        >
+          <div class="spec-point-dot"></div>
+          <div class="spec-point-line"></div>
+          <div class="spec-point-info spec-point-info--desktop">
+            <div class="spec-point-label">{{ spec.label }}</div>
+            <div class="spec-point-value">{{ spec.value }}</div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="specs-mobile-panel"
+        [class.specs-mobile-panel--filled]="activeSpecification() !== null"
+        aria-live="polite"
+      >
+        @if (activeSpecification(); as active) {
+          <div class="specs-mobile-panel-body" [attr.data-spec-key]="activeSpecIndex()">
+            <div class="spec-point-label">{{ active.label }}</div>
+            <div class="spec-point-value">{{ active.value }}</div>
+          </div>
+        } @else {
+          <p class="specs-mobile-panel-hint">Tap a point on the car to view specifications</p>
+        }
+      </div>
+    </div>
+  </div>
+</section>
