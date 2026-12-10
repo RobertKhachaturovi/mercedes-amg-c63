@@ -7,6 +7,7 @@ import { AboutComponent } from './sections/about/about.component';
 import { FeaturesComponent } from './sections/features/features.component';
 import { SpecsComponent } from './sections/specs/specs.component';
 import { ExperienceComponent } from './sections/experience/experience.component';
+import { VideoShowcaseComponent } from './sections/video-showcase/video-showcase.component';
 import { AudioService } from '../../core/services/audio.service';
 import { ScrollAnimationService } from '../../core/services/scroll-animation.service';
 
@@ -22,6 +23,7 @@ import { ScrollAnimationService } from '../../core/services/scroll-animation.ser
     FeaturesComponent,
     SpecsComponent,
     ExperienceComponent,
+    VideoShowcaseComponent,
   ],
   templateUrl: './home.component.html',
 })

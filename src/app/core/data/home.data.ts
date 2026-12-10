@@ -90,3 +90,5 @@ export const SPEC_POINT_POSITIONS: SpecPointPosition[] = [
 ];
 
 export const SPECS_CAR_IMAGE_URL = 'c63-car.png';
+
+export const C63_YOUTUBE_VIDEO_ID = 'Vd51bCZufHY';
