@@ -1,0 +1,221 @@
+/* Section - 3D Cube */
+.gallery-section {
+    padding: 120px 20px;
+    background: var(--light-bg);
+    position: relative;
+    overflow: hidden;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.gallery-section .section-title {
+    font-size: 3.5rem;
+    text-align: center;
+    margin-bottom: 1rem;
+    font-weight: 900;
+    color: #000;
+}
+
+.gallery-section .section-subtitle {
+    text-align: center;
+    margin-bottom: 3rem;
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: #000;
+}
+
+.cube-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 500px;
+    position: relative;
+}
+
+.scene {
+    perspective: 1200px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cube {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    transform-style: preserve-3d;
+    cursor: grab;
+    transition: transform 0.1s ease-out;
+    transform: rotateY(0deg) rotateX(10deg);
+    z-index: 2;
+}
+
+.cube:active {
+    cursor: grabbing;
+}
+
+.cube-glow {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(102, 126, 234, 0.3) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: pulse-glow 3s ease-in-out infinite;
+    z-index: 1;
+}
+
+.face {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background-size: contain;
+    background-position: center;
+
+    backface-visibility: hidden;
+
+}
+
+.front {
+    transform: translateZ(150px);
+    background-image: url('https://preview.free3d.com/img/2019/11/2408237387009230411/2g0xqdv6.jpg');
+}
+
+.back {
+    transform: rotateY(180deg) translateZ(150px);
+    background-image: url('https://preview.free3d.com/img/2019/11/2408237387009230411/xajem2ar.jpg');
+}
+
+.right {
+    transform: rotateY(90deg) translateZ(150px);
+    background-image: url('https://preview.free3d.com/img/2019/11/2408237387009230411/v21xzgwh.jpg');
+}
+
+.left {
+    transform: rotateY(-90deg) translateZ(150px);
+    background-image: url('https://preview.free3d.com/img/2019/11/2408237387009230411/h2hsdsi2.jpg');
+}
+
+.top {
+    transform: rotateX(90deg) translateZ(150px);
+    background-image: url('https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800&q=80');
+}
+
+.bottom {
+    transform: rotateX(-90deg) translateZ(150px);
+    background-image: url('https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800&q=80');
+}
+
+@media (max-width: 768px) {
+    .gallery-section {
+        padding: 88px 0 96px;
+    }
+
+    .section-header {
+        margin-bottom: 2.5rem;
+    }
+
+    .gallery-section .section-title {
+        font-size: 2.25rem;
+    }
+
+    .gallery-section .section-subtitle {
+        font-size: 1rem;
+        margin-bottom: 2rem;
+        padding: 0 8px;
+    }
+
+    .cube-container {
+        min-height: 320px;
+    }
+
+    .cube,
+    .face {
+        width: 250px;
+        height: 250px;
+    }
+
+    .cube-glow {
+        width: 280px;
+        height: 280px;
+    }
+
+    .front,
+    .back,
+    .right,
+    .left,
+    .top,
+    .bottom {
+        transform: translateZ(125px);
+    }
+
+    .back {
+        transform: rotateY(180deg) translateZ(125px);
+    }
+
+    .right {
+        transform: rotateY(90deg) translateZ(125px);
+    }
+
+    .left {
+        transform: rotateY(-90deg) translateZ(125px);
+    }
+
+    .top {
+        transform: rotateX(90deg) translateZ(125px);
+    }
+
+    .bottom {
+        transform: rotateX(-90deg) translateZ(125px);
+    }
+}
+
+@media (max-width: 480px) {
+    .gallery-section .section-title {
+        font-size: 1.9rem;
+    }
+
+    .cube,
+    .face {
+        width: 200px;
+        height: 200px;
+    }
+
+    .cube-glow {
+        width: 230px;
+        height: 230px;
+    }
+
+    .front,
+    .back,
+    .right,
+    .left,
+    .top,
+    .bottom {
+        transform: translateZ(100px);
+    }
+
+    .back {
+        transform: rotateY(180deg) translateZ(100px);
+    }
+
+    .right {
+        transform: rotateY(90deg) translateZ(100px);
+    }
+
+    .left {
+        transform: rotateY(-90deg) translateZ(100px);
+    }
+
+    .top {
+        transform: rotateX(90deg) translateZ(100px);
+    }
+
+    .bottom {
+        transform: rotateX(-90deg) translateZ(100px);
+    }
+}
+

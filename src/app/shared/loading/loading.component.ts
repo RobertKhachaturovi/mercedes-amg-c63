@@ -1,21 +1,19 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { timer } from 'rxjs';
 
 @Component({
   selector: 'app-loading',
   standalone: true,
-  imports: [CommonModule],
   template: `
-    <div class="loading-overlay" [class.hidden]="!isLoading">
-      <div class="animation-container">
-        <div class="road"></div>
-        <img
-          src="c63-car.png"
-          alt="Mercedes C63 AMG"
-          class="car"
-        />
+    @if (isLoading()) {
+      <div class="loading-overlay" (animationend)="finishLoading($event)">
+        <div class="animation-container">
+          <div class="road"></div>
+          <img src="c63-car.png" alt="Mercedes C63 AMG" class="car" />
+        </div>
       </div>
-    </div>
+    }
   `,
   styles: [
     `
@@ -23,23 +21,13 @@ import { CommonModule } from '@angular/common';
         position: fixed;
         inset: 0;
         background: rgba(0, 0, 0, 0.5);
-
         display: flex;
         justify-content: center;
         align-items: center;
-
         z-index: 10000;
-
         opacity: 1;
         visibility: visible;
-        transition:
-          opacity 0.6s ease,
-          visibility 0.6s ease;
-      }
-
-      .loading-overlay.hidden {
-        opacity: 0;
-        visibility: hidden;
+        animation: overlay-out 0.5s ease 3.5s forwards;
       }
 
       .animation-container {
@@ -93,16 +81,34 @@ import { CommonModule } from '@angular/common';
           opacity: 0;
         }
       }
+
+      @keyframes overlay-out {
+        to {
+          opacity: 0;
+          visibility: hidden;
+        }
+      }
     `,
   ],
 })
-export class LoadingComponent implements OnInit {
-  isLoading = true;
+export class LoadingComponent {
+  private readonly destroyRef = inject(DestroyRef);
 
-  ngOnInit() {
-    // ზუსტად 2 წამში დაიწყოს ფონზე გაქრობა
-    setTimeout(() => {
-      this.isLoading = false;
-    }, 1000); // 👈 აქ
+  readonly isLoading = signal(true);
+
+  constructor() {
+    timer(4000)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.finishLoading());
+  }
+
+  finishLoading(event?: AnimationEvent): void {
+    if (event && event.animationName !== 'overlay-out') {
+      return;
+    }
+
+    if (this.isLoading()) {
+      this.isLoading.set(false);
+    }
   }
 }

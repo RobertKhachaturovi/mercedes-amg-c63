@@ -24,7 +24,12 @@
                 "input": "public"
               }
             ],
-            "styles": ["src/styles.css"]
+            "styles": [
+              "src/styles/tokens.css",
+              "src/styles/scroll-animations.css",
+              "src/styles/home-responsive.css",
+              "src/styles.css"
+            ]
           },
           "configurations": {
             "production": {

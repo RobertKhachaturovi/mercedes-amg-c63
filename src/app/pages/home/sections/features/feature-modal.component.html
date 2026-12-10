@@ -1,0 +1,13 @@
+<div class="modal-overlay" [class.active]="isOpen()" (click)="onOverlayClick()">
+  <div class="modal-content" (click)="onContentClick($event)" *ngIf="feature() as currentFeature">
+    <button class="modal-close" type="button" (click)="onCloseClick()">×</button>
+    <div class="modal-image">
+      <img [src]="currentFeature.image" [alt]="currentFeature.title" />
+    </div>
+    <div class="modal-info">
+      <h2>{{ currentFeature.title }}</h2>
+      <p class="modal-description">{{ currentFeature.description }}</p>
+      <p class="modal-details">{{ currentFeature.details }}</p>
+    </div>
+  </div>
+</div>

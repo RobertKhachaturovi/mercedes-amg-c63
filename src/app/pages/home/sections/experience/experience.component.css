@@ -1,0 +1,112 @@
+/* Experience Section */
+.experience-section {
+    padding: 120px 20px;
+    background: var(--light-bg);
+}
+
+.experience-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2.5rem;
+    margin-top: 3rem;
+}
+
+.experience-card {
+    background: white;
+    padding: 3rem;
+    border-radius: 20px;
+    text-align: center;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    position: relative;
+    overflow: hidden;
+}
+
+.experience-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(102, 126, 234, 0.1) 0%, transparent 70%);
+    animation: rotate 15s linear infinite;
+}
+
+.experience-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--primary-color);
+    box-shadow: var(--shadow-medium);
+}
+
+.experience-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 1.5rem;
+    color: var(--primary-color);
+    position: relative;
+    z-index: 1;
+}
+
+.experience-card h3 {
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    font-weight: 700;
+    position: relative;
+    z-index: 1;
+}
+
+.experience-card p {
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+    position: relative;
+    z-index: 1;
+}
+
+.experience-card .btn {
+    position: relative;
+    z-index: 1;
+}
+
+.experience-section .section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 0.5rem;
+}
+
+@media (max-width: 768px) {
+    .experience-section {
+        padding: 88px 0 96px;
+    }
+
+    .experience-section .section-title {
+        font-size: 2rem;
+        padding: 0 8px;
+    }
+
+    .experience-content {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+        margin-top: 2rem;
+    }
+
+    .experience-card {
+        padding: 2rem 1.5rem;
+    }
+
+    .experience-card h3 {
+        font-size: 1.45rem;
+    }
+
+    .experience-card p {
+        font-size: 1rem;
+        margin-bottom: 1.25rem;
+    }
+}
+

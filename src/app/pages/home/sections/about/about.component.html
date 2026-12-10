@@ -1,0 +1,58 @@
+<section id="about" class="about-section">
+  <div class="about-background">
+    <div class="animated-grid"></div>
+    <div class="floating-particles">
+      <div
+        class="particle"
+        *ngFor="let i of particleIndices"
+        [style.animation-delay.s]="i * 0.5"
+      ></div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="about-content">
+      <div class="about-text">
+        <div class="section-badge">Excellence</div>
+        <h2 class="section-title animated-title">
+          <span class="title-word">About</span>
+          <span class="title-accent">C63 AMG</span>
+        </h2>
+        <div class="description-wrapper">
+          <p class="about-description fade-in-text">
+            The Mercedes-Benz C63 AMG is a powerful sports sedan that combines
+            <span class="highlight-text">German engineering excellence</span> with the
+            <span class="highlight-text">raw power</span> of an American V8 engine.
+          </p>
+          <p class="about-description fade-in-text delay-1">
+            This is a car designed to give you a
+            <span class="highlight-text">unique experience</span> on every road. Every detail, every
+            line, every sound - everything is created for
+            <span class="highlight-text">perfection</span>.
+          </p>
+        </div>
+      </div>
+      <div class="about-image">
+        <div class="image-3d-container">
+          <div class="image-wrapper">
+            <div class="image-glow"></div>
+            <div class="image-reflection"></div>
+            <div class="sparkle sparkle-1"></div>
+            <div class="sparkle sparkle-2"></div>
+            <div class="sparkle sparkle-3"></div>
+            <div class="sparkle sparkle-4"></div>
+            <div class="sparkle sparkle-5"></div>
+          </div>
+          <div class="floating-badge badge-1">
+            <span>V8</span>
+          </div>
+          <div class="floating-badge badge-2">
+            <span>AMG</span>
+          </div>
+          <div class="floating-badge badge-3">
+            <span>469 HP</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
